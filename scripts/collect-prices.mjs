@@ -5886,6 +5886,9 @@ function collectorKindValues() {
 }
 
 function publicProductUrl(target, product) {
+  if (typeof product.url === "string" && /^https?:\/\//i.test(product.url.trim())) {
+    return product.url.trim();
+  }
   const id = product.id || product.slug || product.key;
   if (!id) return target.sourceUrl;
   if (normalizeHostname(target.baseUrl) === "catcard.uk") return `${target.baseUrl}/#product-${encodeURIComponent(String(id))}`;
