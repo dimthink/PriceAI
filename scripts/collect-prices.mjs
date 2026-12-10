@@ -951,7 +951,9 @@ function collectDujiaoProducts(target, products) {
           price,
           status,
           stockCount,
-          url: `${target.baseUrl}/products/${encodeURIComponent(String(product.slug || product.id))}`,
+          url: normalizeHostname(target.baseUrl) === "payforgpt.com"
+            ? `${target.baseUrl}/product/${encodeURIComponent(String(product.id || product.slug))}`
+            : `${target.baseUrl}/products/${encodeURIComponent(String(product.slug || product.id))}`,
           tags: compact([
             categoryName,
             product.fulfillment_type === "auto" ? "自动发货" : null,
