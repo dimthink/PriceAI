@@ -186,6 +186,46 @@ assert.deepEqual(dujiaoOffers.map((offer) => ({ title: offer.sourceTitle, price:
   { title: "Codex 普号 / 售罄规格", price: 1, status: "out_of_stock", url: "https://dujiao.example/products/codex" },
 ]);
 
+const dujiaoManualOffers = collectDujiaoProducts(
+  { ...genericTarget, baseUrl: "https://payforgpt.com" },
+  [
+    {
+      id: 28,
+      slug: "chatgpt-go",
+      title: { "zh-CN": "ChatGPT Go 月卡" },
+      fulfillment_type: "manual",
+      stock_status: "in_stock",
+      manual_stock_available: 50,
+      is_sold_out: false,
+      skus: [{ price_amount: "80.00", manual_stock_total: 50, manual_stock_sold: 0, auto_stock_available: 0, stock_status: "in_stock" }],
+    },
+    {
+      id: 7,
+      slug: "chatgpt-plus",
+      title: { "zh-CN": "ChatGPT Plus 月卡" },
+      fulfillment_type: "manual",
+      stock_status: "unlimited",
+      manual_stock_available: -1,
+      is_sold_out: false,
+      skus: [{ price_amount: "160.00", manual_stock_total: -1, manual_stock_sold: 0, auto_stock_available: 0, stock_status: "unlimited" }],
+    },
+    {
+      id: 5,
+      slug: "claude-pro-monthly",
+      title: { "zh-CN": "Claude Pro 月卡直充" },
+      fulfillment_type: "auto",
+      stock_status: "out_of_stock",
+      is_sold_out: true,
+      skus: [{ price_amount: "180.00", manual_stock_total: 0, auto_stock_available: 0, stock_status: "out_of_stock" }],
+    },
+  ],
+);
+assert.deepEqual(dujiaoManualOffers.map((offer) => ({ price: offer.price, status: offer.status, stock: offer.stockCount, url: offer.url })), [
+  { price: 80, status: "in_stock", stock: 50, url: "https://payforgpt.com/product/chatgpt-go" },
+  { price: 160, status: "in_stock", stock: null, url: "https://payforgpt.com/product/chatgpt-plus" },
+  { price: 180, status: "out_of_stock", stock: 0, url: "https://payforgpt.com/product/claude-pro-monthly" },
+]);
+
 assert.deepEqual(shopApiFeeModelFromChannelRate(3), { kind: "fixed_3pct", rate: 0.03 });
 assert.deepEqual(shopApiFeeModelFromChannelRate(2.5), { kind: "observed_rate", rate: 0.025 });
 assert.deepEqual(shopApiFeeModelFromChannelRate(0), { kind: "no_fee", rate: 0 });

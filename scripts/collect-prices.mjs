@@ -915,6 +915,15 @@ async function collectDujiaoNext(target) {
   return collectDujiaoProducts(target, products);
 }
 
+function dujiaoManualStock(sku, product) {
+  const total = numberOrNull(sku?.manual_stock_total);
+  const available = total !== null && total >= 0
+    ? total - (numberOrNull(sku?.manual_stock_sold) || 0)
+    : numberOrNull(sku?.manual_stock_available ?? product.manual_stock_available);
+  // Negative values mean "unlimited" in Dujiao-Next.
+  return available !== null && available < 0 ? null : available;
+}
+
 function collectDujiaoProducts(target, products) {
   const offers = [];
 
@@ -934,15 +943,23 @@ function collectDujiaoProducts(target, products) {
       const price = numberOrNull(sku?.price_amount ?? product.price_amount);
       if (!title || price === null || isNonComparableTitle(title)) return;
 
-      const stockCount = numberOrNull(
-        sku?.auto_stock_available ??
-          sku?.manual_stock_available ??
-          product.auto_stock_available ??
-          product.manual_stock_available,
-      );
+      // Manual-fulfillment SKUs report auto_stock_available: 0 alongside their real
+      // manual stock, so read the counter that matches the fulfillment type.
+      const stockCount = product.fulfillment_type === "manual"
+        ? dujiaoManualStock(sku, product)
+        : numberOrNull(
+          sku?.auto_stock_available ??
+            sku?.manual_stock_available ??
+            product.auto_stock_available ??
+            product.manual_stock_available,
+        );
       const isSoldOut = Boolean(sku?.is_sold_out ?? product.is_sold_out);
       const stockStatus = String(sku?.stock_status || product.stock_status || "");
-      const status = isSoldOut || stockStatus === "out_of_stock" ? "out_of_stock" : statusFromStock(stockCount);
+      const status = isSoldOut || stockStatus === "out_of_stock"
+        ? "out_of_stock"
+        : stockStatus === "unlimited"
+          ? "in_stock"
+          : statusFromStock(stockCount);
       const categoryName = localized(product.category?.name);
 
       offers.push(
@@ -952,7 +969,7 @@ function collectDujiaoProducts(target, products) {
           status,
           stockCount,
           url: normalizeHostname(target.baseUrl) === "payforgpt.com"
-            ? `${target.baseUrl}/product/${encodeURIComponent(String(product.id || product.slug))}`
+            ? `${target.baseUrl}/product/${encodeURIComponent(String(product.slug || product.id))}`
             : `${target.baseUrl}/products/${encodeURIComponent(String(product.slug || product.id))}`,
           tags: compact([
             categoryName,
