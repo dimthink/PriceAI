@@ -25,6 +25,8 @@
     "collector-runtime:deploy-release": "node scripts/deploy-collector-runtime-artifact.mjs",
     "check:performance": "node scripts/check-performance-guards.mjs",
     "check:recovery-baseline": "node scripts/verify-supabase-recovery-baseline.mjs",
+    "supabase:mock-google": "node scripts/create-mock-google-provider.mjs",
+    "test:mock-google-sign-in": "node scripts/test-mock-google-sign-in.mjs",
     "audit:licenses": "node scripts/check-direct-dependency-licenses.mjs",
     "audit:sbom": "npm sbom --sbom-format cyclonedx > sbom.cdx.json",
     "start": "node_modules/node/bin/node node_modules/next/dist/bin/next start",
