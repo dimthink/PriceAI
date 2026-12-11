@@ -3,7 +3,7 @@
 // E2E test for the dev-only mock Google sign-in flow through Mockatoo.
 // Assumes the app is already running locally with PRICEAI_MOCK_GOOGLE_AUTH=true
 // against a local Supabase stack with the provider created by
-// scripts/create-mock-google-provider.mjs.
+// `npm run supabase:mock-google`.
 
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";

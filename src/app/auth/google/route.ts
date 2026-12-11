@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   const supabase = await createSupabaseAuthServerClient();
   if (!supabase) return redirectToLoginError(request, origin, next, "auth_config");
 
-  // Dev-only mock provider, created by scripts/create-mock-google-provider.mjs.
+  // Dev-only mock provider, created by `npm run supabase:mock-google` (mockatoo supabase init).
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider:
       process.env.NODE_ENV !== "production" && getRuntimeEnv("PRICEAI_MOCK_GOOGLE_AUTH") === "true"
