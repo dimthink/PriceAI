@@ -1,0 +1,83 @@
+name: Mock Google sign-in
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: mock-google-sign-in-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mock-google-sign-in:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install chromium
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Start local Supabase stack
+        run: npx --yes supabase@2.122.1 start -x studio,imgproxy,storage-api,edge-runtime,logflare,vector,postgres-meta,supavisor,realtime,mailpit
+        env:
+          # Sign-in needs only Auth; the app schema is not required.
+          SUPABASE_DB_MIGRATIONS_ENABLED: "false"
+          SUPABASE_DB_SEED_ENABLED: "false"
+
+      - name: Create mock Google provider
+        run: npm run supabase:mock-google
+
+      - name: Export Supabase env
+        run: |
+          npx --yes supabase@2.122.1 status -o json > supabase-status.json
+          node --input-type=module -e '
+            import { readFileSync, appendFileSync } from "node:fs";
+            const status = JSON.parse(readFileSync("supabase-status.json", "utf8"));
+            appendFileSync(
+              process.env.GITHUB_ENV,
+              `NEXT_PUBLIC_SUPABASE_URL=${status.API_URL}\n` +
+              `NEXT_PUBLIC_SUPABASE_ANON_KEY=${status.ANON_KEY || status.PUBLISHABLE_KEY}\n`,
+            );
+          '
+          rm supabase-status.json
+
+      - name: Start dev server
+        run: npm run dev -- --port 3000 > dev.log 2>&1 &
+        env:
+          PRICEAI_MOCK_GOOGLE_AUTH: "true"
+
+      - name: Wait for dev server
+        run: |
+          for i in $(seq 1 180); do
+            if curl -sf http://localhost:3000/login > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "dev server did not become ready within 180s"
+          exit 1
+
+      - name: Mock Google sign-in E2E
+        run: npm run test:mock-google-sign-in
+        env:
+          MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+          MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
+
+      - name: Print dev server log
+        if: failure()
+        run: tail -n 200 dev.log
+
+      - name: Stop local Supabase stack
+        if: always()
+        run: npx --yes supabase@2.122.1 stop --no-backup

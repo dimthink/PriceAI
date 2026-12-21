@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseAuthServerClient } from "@/lib/auth";
 import { getAuthCookieWriteOptions, isAuthCodeVerifierCookieName } from "@/lib/auth-cookie-options";
 import { getCanonicalAuthOrigin, safeAuthNextPath } from "@/lib/auth-paths";
+import { getRuntimeEnv } from "@/lib/runtime-env";
 
 export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
@@ -13,8 +14,12 @@ export async function GET(request: NextRequest) {
   const supabase = await createSupabaseAuthServerClient();
   if (!supabase) return redirectToLoginError(request, origin, next, "auth_config");
 
+  // Dev-only mock provider, created by `npm run supabase:mock-google` (mockatoo supabase init).
   const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
+    provider:
+      process.env.NODE_ENV !== "production" && getRuntimeEnv("PRICEAI_MOCK_GOOGLE_AUTH") === "true"
+        ? "custom:mockatoo-google"
+        : "google",
     options: {
       redirectTo: callback.toString(),
       skipBrowserRedirect: true,
