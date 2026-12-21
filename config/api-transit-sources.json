@@ -1032,5 +1032,23 @@
     "channelTypes": ["undisclosed"],
     "accountPools": ["plus"],
     "summary": "站长提交，公开 New API 价格接口可读取；提交说明包含 GPT Plus 0.30x 和 0.5R=1$ 口径，需继续用测试 Key 校验可用性。"
+  },
+  {
+    "id": "sub2api-wishtoapp-com",
+    "name": "码愿 WishToApp",
+    "websiteUrl": "https://sub2api.wishtoapp.com/",
+    "apiBaseUrl": "https://sub2api.wishtoapp.com/v1",
+    "pricingUrl": "https://sub2api.wishtoapp.com/model-plaza",
+    "pricingEndpointUrl": "https://sub2api.wishtoapp.com/api/public/transit/v1/snapshot",
+    "collectorKind": "ai_transit_snapshot",
+    "stationSystem": "sub_to_api",
+    "rechargeRatio": "1:1",
+    "autoPublish": false,
+    "operatorType": "unknown",
+    "invoiceSupport": "unknown",
+    "channelTypes": ["undisclosed"],
+    "accountPools": ["undisclosed"],
+    "riskLabels": ["insufficient_samples", "pending_feedback"],
+    "summary": "码愿 WishToApp 多模型 API 中转：GPT、Claude、Grok、DeepSeek、Kimi、MiniMax与图像生成，分组计费，自助接入。"
   }
 ]
