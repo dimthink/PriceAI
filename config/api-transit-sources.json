@@ -11,11 +11,31 @@
     "collectorKind": "zivv_model_hub",
     "rechargeRatio": "1:1",
     "autoPublish": false,
-    "channelTypes": ["first_party_pool", "official_api", "reverse_engineered", "undisclosed"],
-    "accountPools": ["max", "pro", "plus", "official_api", "undisclosed"],
-    "paymentMethods": ["人民币支付"],
-    "supportChannels": ["Telegram 群", "QQ 交流群"],
-    "riskLabels": ["mixed_pool", "undisclosed_upstream", "pending_feedback"],
+    "channelTypes": [
+      "first_party_pool",
+      "official_api",
+      "reverse_engineered",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "max",
+      "pro",
+      "plus",
+      "official_api",
+      "undisclosed"
+    ],
+    "paymentMethods": [
+      "人民币支付"
+    ],
+    "supportChannels": [
+      "Telegram 群",
+      "QQ 交流群"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "undisclosed_upstream",
+      "pending_feedback"
+    ],
     "summary": "公开模型广场接口可读取，前端为 Zivv 自研 React 控制台，非 New API 默认模板。页面和 site-config 均显示充值汇率为 ¥1 = $1；模型广场公开 Claude MAX、Claude 官转、Codex Pro、Gemini Anti 等分组价格，也公开 GPT Image 2、HappyHorse 等媒体模型固定价。状态页公开存在，但 PriceAI 尚未使用测试 Key 做真实调用可用性检测。",
     "strengths": [
       "公开 /api/models/hub 返回模型、分组、美元/百万 token 价格、上下文和能力标签，可重复采集。",
@@ -58,9 +78,20 @@
     "stationSystem": "sub_to_api",
     "rechargeRatio": "1:1",
     "autoPublish": true,
-    "channelTypes": ["mixed", "first_party_pool", "undisclosed"],
-    "accountPools": ["mixed", "undisclosed"],
-    "riskLabels": ["mixed_pool", "insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "mixed",
+      "first_party_pool",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "mixed",
+      "undisclosed"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "Sub2API ai-transit.v1 测试公开页，提供 /.well-known/ai-transit.json 发现文件和 /api/public/transit/v1/snapshot 结构化快照；PriceAI 会自动抓取分组倍率、模型价格、缓存价格和公开监控时间线，真实扣费仍需测试 Key 核验。",
     "strengths": [
       "公开 ai-transit.v1 快照可稳定读取，字段包含分组、模型价格、充值比例、缓存价格和公开监测。",
@@ -91,10 +122,22 @@
     "collectorKind": "onehop_public_models",
     "rechargeRatio": "6.8:1",
     "autoPublish": false,
-    "channelTypes": ["official_api", "reverse_engineered", "undisclosed"],
-    "accountPools": ["official_api", "kiro"],
-    "supportChannels": ["在线客服"],
-    "riskLabels": ["insufficient_samples", "undisclosed_upstream"],
+    "channelTypes": [
+      "official_api",
+      "reverse_engineered",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "official_api",
+      "kiro"
+    ],
+    "supportChannels": [
+      "在线客服"
+    ],
+    "riskLabels": [
+      "insufficient_samples",
+      "undisclosed_upstream"
+    ],
     "summary": "公开模型目录可读取，提供模型价格、官方对照价格和近 14 日可用性样本；前端和计费/活动模块为 OneHop 自研控制台，后台存在 Sub2API 上游只读镜像，不按 New API 归类。充值口径按商家说明记录为 6.8 元兑换 1 美元。",
     "strengths": [
       "公开模型目录包含 OneHop 价格、官方价格对照、协议能力和近 14 日 uptime 样本。",
@@ -135,10 +178,28 @@
       "GPT&Image": "GPT",
       "Gemini&Banana": "Gemini"
     },
-    "channelTypes": ["official_api", "cloud", "first_party_pool", "reverse_engineered", "mixed", "undisclosed"],
-    "accountPools": ["official_api", "kiro", "mixed", "undisclosed"],
-    "supportChannels": ["VX：lyw2465885900"],
-    "riskLabels": ["mixed_pool", "insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "official_api",
+      "cloud",
+      "first_party_pool",
+      "reverse_engineered",
+      "mixed",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "official_api",
+      "kiro",
+      "mixed",
+      "undisclosed"
+    ],
+    "supportChannels": [
+      "VX：lyw2465885900"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "MFAPI 使用 Sub2API 系统，公开 ai-transit.v1 快照可读取 AWS、Kiro、官转、GPT、Gemini、CNV 和图像分组的倍率、模型价格、7 日缓存命中率和公开监测时间线；可用率来自站点公开监测，不等同 PriceAI API Key 实测。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回分组、模型价格、缓存命中率和监控时间线。",
@@ -179,14 +240,38 @@
       "gpt-pro分组": "gpt-pro"
     },
     "aiTransitGroupModels": {
-      "claude-krio": ["Claude Opus 4.8"],
-      "claude-krio-power": ["Claude Opus 4.8"],
-      "claude-max-号池-不限制客户端": ["Claude Opus 4.8"]
+      "claude-krio": [
+        "Claude Opus 4.8"
+      ],
+      "claude-krio-power": [
+        "Claude Opus 4.8"
+      ],
+      "claude-max-号池-不限制客户端": [
+        "Claude Opus 4.8"
+      ]
     },
-    "channelTypes": ["first_party_pool", "reverse_engineered", "mixed", "undisclosed"],
-    "accountPools": ["plus", "pro", "max", "kiro", "mixed", "undisclosed"],
-    "supportChannels": ["qq群：1073408363"],
-    "riskLabels": ["mixed_pool", "insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "first_party_pool",
+      "reverse_engineered",
+      "mixed",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "plus",
+      "pro",
+      "max",
+      "kiro",
+      "mixed",
+      "undisclosed"
+    ],
+    "supportChannels": [
+      "qq群：1073408363"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "WAWA ZZ API 使用 Sub2API 系统，公开 ai-transit.v1 快照可读取 Claude、GPT 和生图分组倍率、部分模型价格、7 日缓存命中率和公开监测时间线；PriceAI 以快照当前公开的模型清单为准，仅对未返回模型的 Claude 分组保留已知标准模型映射。可用率优先展示站点公开监测，缺失时使用 PriceAI 实测补充。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回分组倍率、缓存命中率和监控时间线。",
@@ -226,9 +311,20 @@
       "Pro/Team/Plus渠道": "Pro/Team/Plus-稳定通道",
       "grok-尝鲜渠道": "Grok尝鲜分组"
     },
-    "channelTypes": ["first_party_pool", "mixed", "undisclosed"],
-    "accountPools": ["plus", "team", "pro"],
-    "riskLabels": ["insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "first_party_pool",
+      "mixed",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "plus",
+      "team",
+      "pro"
+    ],
+    "riskLabels": [
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "APINode 使用 Sub2API 系统，公开 ai-transit.v1 快照可读取分组倍率、模型价格、缓存价格、缓存命中率和公开监测时间线；可用率来自站点公开监测，不等同 PriceAI API Key 实测。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回 Plus/Team/Pro 分组、模型价格和监控时间线。",
@@ -265,9 +361,21 @@
     "stationSystem": "sub_to_api",
     "rechargeRatio": "1:1",
     "autoPublish": true,
-    "channelTypes": ["mixed", "first_party_pool", "undisclosed"],
-    "accountPools": ["kiro", "max", "mixed"],
-    "riskLabels": ["mixed_pool", "insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "mixed",
+      "first_party_pool",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "kiro",
+      "max",
+      "mixed"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "Sub Callai One 使用 Sub2API 系统，公开 ai-transit.v1 快照可读取分组倍率、模型价格、缓存价格和公开监测时间线；可用率来自站点公开监测，不等同 PriceAI API Key 实测。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回 claude-kiro、claude-max 和 gpt 分组、模型价格与监控时间线。",
@@ -304,10 +412,21 @@
       "Plus": "T0 - GPT Plus",
       "Pro": "T1 - GPT Pro"
     },
-    "channelTypes": ["first_party_pool", "undisclosed"],
-    "accountPools": ["plus", "pro"],
-    "supportChannels": ["Telegram @FreedomSurprise"],
-    "riskLabels": ["insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "first_party_pool",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "plus",
+      "pro"
+    ],
+    "supportChannels": [
+      "Telegram @FreedomSurprise"
+    ],
+    "riskLabels": [
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "A6-API 使用 Sub2API 系统，公开 ai-transit.v1 快照可读取 GPT Plus / GPT Pro 分组倍率、模型价格、缓存命中率和公开监测时间线；可用率来自站点公开监测，不等同 PriceAI API Key 实测。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回 GPT Plus / GPT Pro 分组、模型价格、缓存命中率和监控时间线。",
@@ -354,10 +473,25 @@
     "stationSystem": "sub_to_api",
     "rechargeRatio": "1:1",
     "autoPublish": true,
-    "channelTypes": ["first_party_pool", "mixed", "undisclosed"],
-    "accountPools": ["max", "pro", "mixed", "undisclosed"],
-    "supportChannels": ["QQ：839371702"],
-    "riskLabels": ["mixed_pool", "insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "first_party_pool",
+      "mixed",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "max",
+      "pro",
+      "mixed",
+      "undisclosed"
+    ],
+    "supportChannels": [
+      "QQ：839371702"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "猫肥NekoAPI 已有 PriceAI 实测记录；本配置在原站点上补充 Sub2API ai-transit.v1 公开快照，可读取 CC MAX 官转、Pro 号池、生图和低倍率分组的模型价格、缓存命中率与站方公开监测时间线。站方公开监测不等同 PriceAI API Key 实测。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回分组倍率、模型价格、缓存命中率和监控时间线。",
@@ -393,10 +527,28 @@
     "commercialRelation": "none",
     "operatorType": "unknown",
     "invoiceSupport": "unknown",
-    "channelTypes": ["first_party_pool", "reverse_engineered", "mixed", "undisclosed"],
-    "accountPools": ["kiro", "pro", "plus", "mixed", "undisclosed"],
-    "supportChannels": ["TG群：https://t.me/+s485tyl24600YzAx"],
-    "riskLabels": ["mixed_pool", "undisclosed_upstream", "insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "first_party_pool",
+      "reverse_engineered",
+      "mixed",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "kiro",
+      "pro",
+      "plus",
+      "mixed",
+      "undisclosed"
+    ],
+    "supportChannels": [
+      "TG群：https://t.me/+s485tyl24600YzAx"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "undisclosed_upstream",
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "皓悦 API 使用 Sub2API 系统，公开 ai-transit.v1 快照可读取 Claude、GPT、Plus/Pro 等分组倍率、模型价格、缓存命中率和公开监控时间线；公开资料显示 1:1 充值，当前先作为后台待审核草稿保存，不进入前台公开展示。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回分组、模型价格、缓存命中率和监控时间线。",
@@ -442,10 +594,24 @@
     "commercialRelation": "none",
     "operatorType": "unknown",
     "invoiceSupport": "unknown",
-    "channelTypes": ["reverse_engineered", "mixed", "undisclosed"],
-    "accountPools": ["mixed", "undisclosed"],
-    "supportChannels": ["QQ：2197474866"],
-    "riskLabels": ["mixed_pool", "undisclosed_upstream", "insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "reverse_engineered",
+      "mixed",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "mixed",
+      "undisclosed"
+    ],
+    "supportChannels": [
+      "QQ：2197474866"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "undisclosed_upstream",
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "粉猪模型网关/路由层使用 Sub2API 系统，公开 ai-transit.v1 快照可读取 Claude 和 GPT 5.5 分组倍率、10 个模型价格、缓存命中率和公开监控时间线；公开资料显示 1:1 充值，当前先作为后台待审核草稿保存，不进入前台公开展示。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回分组、模型价格、缓存命中率和监控时间线。",
@@ -491,10 +657,28 @@
     "commercialRelation": "none",
     "operatorType": "individual",
     "invoiceSupport": "supported",
-    "channelTypes": ["reverse_engineered", "mixed", "undisclosed"],
-    "accountPools": ["kiro", "pro", "plus", "mixed", "undisclosed"],
-    "supportChannels": ["微信：devwang007", "QQ群：1103091206"],
-    "riskLabels": ["mixed_pool", "undisclosed_upstream", "insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "reverse_engineered",
+      "mixed",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "kiro",
+      "pro",
+      "plus",
+      "mixed",
+      "undisclosed"
+    ],
+    "supportChannels": [
+      "微信：devwang007",
+      "QQ群：1103091206"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "undisclosed_upstream",
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "codex666ai 使用 Sub2API 系统，公开 ai-transit.v1 快照可读取 Claude、GPT、Grok 和国产模型分组倍率、模型价格、缓存口径及公开监控时间线；用户提交主体为个人并支持发票。当前先作为后台待审核草稿保存，不进入前台公开展示。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回分组、模型价格、缓存口径和监控时间线。",
@@ -540,10 +724,27 @@
     "commercialRelation": "none",
     "operatorType": "unknown",
     "invoiceSupport": "unknown",
-    "channelTypes": ["reverse_engineered", "mixed", "undisclosed"],
-    "accountPools": ["max", "pro", "mixed", "undisclosed"],
-    "supportChannels": ["客服QQ：790053500", "Telegram：LG8115"],
-    "riskLabels": ["mixed_pool", "undisclosed_upstream", "insufficient_samples", "pending_feedback"],
+    "channelTypes": [
+      "reverse_engineered",
+      "mixed",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "max",
+      "pro",
+      "mixed",
+      "undisclosed"
+    ],
+    "supportChannels": [
+      "客服QQ：790053500",
+      "Telegram：LG8115"
+    ],
+    "riskLabels": [
+      "mixed_pool",
+      "undisclosed_upstream",
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "鑫旺Neko API 使用 Sub2API 系统，公开 ai-transit.v1 快照可读取 Claude、GPT、Grok 和生图分组倍率、模型价格、缓存口径及公开监控时间线；当前先作为后台待审核草稿保存，不进入前台公开展示。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回分组、模型价格、缓存口径和监控时间线。",
@@ -582,8 +783,12 @@
     "pricingUrl": "https://sudocode.chat/#model-pricing",
     "pricingEndpointUrl": "https://sudocode.chat/api/pricing",
     "collectorKind": "new_api_pricing",
-    "channelTypes": ["undisclosed"],
-    "accountPools": ["undisclosed"],
+    "channelTypes": [
+      "undisclosed"
+    ],
+    "accountPools": [
+      "undisclosed"
+    ],
     "summary": "公开 New API 价格接口可读取，已进入 PriceAI API 中转站自动价格采集池；稳定性和真实扣费仍需测试 Key 或人工样本补充。"
   },
   {
@@ -595,8 +800,12 @@
     "pricingEndpointUrl": "https://www.packyapi.com/api/pricing",
     "monitorUrl": "https://www.packyapi.com/status",
     "collectorKind": "new_api_pricing",
-    "channelTypes": ["undisclosed"],
-    "accountPools": ["undisclosed"],
+    "channelTypes": [
+      "undisclosed"
+    ],
+    "accountPools": [
+      "undisclosed"
+    ],
     "summary": "公开 New API 价格接口可读取，已进入 PriceAI API 中转站自动价格采集池；稳定性和真实扣费仍需测试 Key 或人工样本补充。"
   },
   {
@@ -607,8 +816,12 @@
     "pricingUrl": "https://9527code.com/pricing",
     "pricingEndpointUrl": "https://9527code.com/api/pricing",
     "collectorKind": "new_api_pricing",
-    "channelTypes": ["undisclosed"],
-    "accountPools": ["undisclosed"],
+    "channelTypes": [
+      "undisclosed"
+    ],
+    "accountPools": [
+      "undisclosed"
+    ],
     "summary": "公开 New API 价格接口可读取，已进入 PriceAI API 中转站自动价格采集池；稳定性和真实扣费仍需测试 Key 或人工样本补充。"
   },
   {
@@ -621,9 +834,16 @@
     "monitorUrl": "https://ai.rtoc.cc/pricing",
     "collectorKind": "ai_transit_snapshot",
     "stationSystem": "new_api",
-    "channelTypes": ["undisclosed"],
-    "accountPools": ["undisclosed"],
-    "riskLabels": ["undisclosed_upstream", "pending_feedback"],
+    "channelTypes": [
+      "undisclosed"
+    ],
+    "accountPools": [
+      "undisclosed"
+    ],
+    "riskLabels": [
+      "undisclosed_upstream",
+      "pending_feedback"
+    ],
     "summary": "公开前端为 New API，已提供 ai-transit.v1 发现文件和标准快照；PriceAI 通过标准快照抓取分组倍率、模型价格、缓存口径和公开 7 日监测，真实扣费仍需测试 Key 或人工样本补充。",
     "strengths": [
       "公开 /.well-known/ai-transit.json 可发现结构化快照，/api/public/transit/v1/snapshot 返回 New API 分组、模型价格、缓存价格和公开监测。",
@@ -676,12 +896,27 @@
     "autoPublish": false,
     "operatorType": "individual",
     "invoiceSupport": "supported",
-    "channelTypes": ["first_party_pool"],
-    "accountPools": ["pro", "plus", "max", "kiro", "mixed"],
-    "paymentMethods": ["人民币支付"],
-    "supportChannels": ["联系客服"],
+    "channelTypes": [
+      "first_party_pool"
+    ],
+    "accountPools": [
+      "pro",
+      "plus",
+      "max",
+      "kiro",
+      "mixed"
+    ],
+    "paymentMethods": [
+      "人民币支付"
+    ],
+    "supportChannels": [
+      "联系客服"
+    ],
     "refundPolicy": "联系客服退款",
-    "riskLabels": ["insufficient_samples", "pending_feedback"],
+    "riskLabels": [
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "天机阁使用 New API 系统，官网与公开价格页可访问，公开 /api/pricing 可读取模型与分组倍率；站长提交口径为 1:1 充值、Pro 号池常规 0.20 倍率、自建号池、个体工商户、支持普票。当前先作为后台待审核草稿保存，不进入前台公开展示。",
     "strengths": [
       "公开 /api/pricing 可读取 New API 模型、分组倍率和价格口径，适合进入后台待审采集队列。",
@@ -747,9 +982,21 @@
     "autoPublish": false,
     "operatorType": "unknown",
     "invoiceSupport": "unknown",
-    "channelTypes": ["mixed", "undisclosed"],
-    "accountPools": ["pro", "max", "mixed"],
-    "riskLabels": ["insufficient_samples", "mixed_pool", "undisclosed_upstream", "pending_feedback"],
+    "channelTypes": [
+      "mixed",
+      "undisclosed"
+    ],
+    "accountPools": [
+      "pro",
+      "max",
+      "mixed"
+    ],
+    "riskLabels": [
+      "insufficient_samples",
+      "mixed_pool",
+      "undisclosed_upstream",
+      "pending_feedback"
+    ],
     "summary": "悠米AI中转使用 New API 系统，官网与公开价格页可访问，公开 /api/pricing 可读取模型与分组倍率；/api/status 显示系统名、版本和站点公告。当前先作为后台待审核草稿保存，不进入前台公开展示。",
     "strengths": [
       "公开 /api/pricing 可读取 New API 模型、分组倍率和价格口径，适合进入后台待审采集队列。",
@@ -814,12 +1061,27 @@
     "autoPublish": false,
     "operatorType": "company",
     "invoiceSupport": "supported",
-    "channelTypes": ["first_party_pool"],
-    "accountPools": ["pro", "plus", "max", "kiro", "mixed"],
-    "paymentMethods": ["人民币支付"],
-    "supportChannels": ["联系客服"],
+    "channelTypes": [
+      "first_party_pool"
+    ],
+    "accountPools": [
+      "pro",
+      "plus",
+      "max",
+      "kiro",
+      "mixed"
+    ],
+    "paymentMethods": [
+      "人民币支付"
+    ],
+    "supportChannels": [
+      "联系客服"
+    ],
     "refundPolicy": "可退余额，需联系客服处理。",
-    "riskLabels": ["insufficient_samples", "pending_feedback"],
+    "riskLabels": [
+      "insufficient_samples",
+      "pending_feedback"
+    ],
     "summary": "DragonAPI 使用 New API 系统，公开价格、站方监测、发现文档与 transit 补充快照可读取；站长提交口径为 1:1 充值、自建号池、公司主体、支持普票及余额退款。PriceAI 保留 New API 主价格采集，并用补充快照校验价格和补充分组级公开监测。",
     "strengths": [
       "2026-08-03 公开 /api/pricing 与 transit 补充快照的模型全集和 9 个分组倍率一致，价格页可直接核验；模型数量会随站方上下架动态变化。",
@@ -892,8 +1154,19 @@
     "autoPublish": false,
     "operatorType": "unknown",
     "invoiceSupport": "unknown",
-    "accountPools": ["max", "pro", "kiro", "mixed", "undisclosed"],
-    "riskLabels": ["insufficient_samples", "mixed_pool", "undisclosed_upstream", "pending_feedback"],
+    "accountPools": [
+      "max",
+      "pro",
+      "kiro",
+      "mixed",
+      "undisclosed"
+    ],
+    "riskLabels": [
+      "insufficient_samples",
+      "mixed_pool",
+      "undisclosed_upstream",
+      "pending_feedback"
+    ],
     "summary": "JuAPI 使用 New API 系统，公开价格页、价格接口、状态页和站方性能监测接口均可读取；当前仅作为后台待审核草稿保存，不进入前台公开展示。",
     "strengths": [
       "公开 /api/pricing 当前可读取 19 个模型和 6 个已披露分组倍率，价格页可直接核验。",
@@ -1005,8 +1278,15 @@
     "pricingUrl": "https://api.franklybuilds.com/pricing",
     "pricingEndpointUrl": "https://api.franklybuilds.com/api/pricing",
     "collectorKind": "new_api_pricing",
-    "channelTypes": ["first_party_pool", "reseller", "mixed"],
-    "accountPools": ["mixed", "undisclosed"],
+    "channelTypes": [
+      "first_party_pool",
+      "reseller",
+      "mixed"
+    ],
+    "accountPools": [
+      "mixed",
+      "undisclosed"
+    ],
     "summary": "站长通过 PriceAI 表单提交，公开 New API 价格接口可读取；渠道包含自建号池、二级分销和混合渠道，需继续接入测试 Key 做可用性监测。"
   },
   {
@@ -1017,8 +1297,17 @@
     "pricingUrl": "https://longshang.pro/pricing",
     "pricingEndpointUrl": "https://api.longshang.pro/api/pricing",
     "collectorKind": "new_api_pricing",
-    "channelTypes": ["first_party_pool", "reseller", "mixed"],
-    "accountPools": ["pro", "plus", "team", "mixed"],
+    "channelTypes": [
+      "first_party_pool",
+      "reseller",
+      "mixed"
+    ],
+    "accountPools": [
+      "pro",
+      "plus",
+      "team",
+      "mixed"
+    ],
     "summary": "站长提交，公开 New API 价格接口可读取；提交说明包含低价、普通、高级渠道分组倍率，需继续用测试 Key 校验可用性和换算口径。"
   },
   {
@@ -1029,8 +1318,41 @@
     "pricingUrl": "https://pay.ldxp.cn/item/bvajcj",
     "pricingEndpointUrl": "https://api.aifoxspa.com/api/pricing",
     "collectorKind": "new_api_pricing",
-    "channelTypes": ["undisclosed"],
-    "accountPools": ["plus"],
+    "channelTypes": [
+      "undisclosed"
+    ],
+    "accountPools": [
+      "plus"
+    ],
     "summary": "站长提交，公开 New API 价格接口可读取；提交说明包含 GPT Plus 0.30x 和 0.5R=1$ 口径，需继续用测试 Key 校验可用性。"
+  },
+  {
+    "id": "yuantouapi-com",
+    "name": "源头 API",
+    "websiteUrl": "https://yuantouapi.com/",
+    "apiBaseUrl": "https://yuantouapi.com/v1",
+    "pricingUrl": "https://yuantouapi.com/pricing",
+    "pricingEndpointUrl": "https://yuantouapi.com/api/pricing",
+    "monitorUrl": "https://status.yuantouapi.com/",
+    "collectorKind": "new_api_pricing",
+    "rechargeRatio": "1:1",
+    "channelTypes": [
+      "first_party_pool",
+      "official_api",
+      "mixed"
+    ],
+    "accountPools": [
+      "pro",
+      "max",
+      "official_api"
+    ],
+    "paymentMethods": [
+      "支付宝",
+      "USDT"
+    ],
+    "supportChannels": [
+      "官方邮箱 support@yuantouapi.com"
+    ],
+    "summary": "运营方提交：双主域名灾备直连（yuantouapi.com / apiyuantou.com），标准 New API 公开定价接口可实时读取（34 模型、18 分组，1:1 人民币额度，GPT Pro 池 0.15x 起、Claude ccmax 1.1x），配套 7×24 Gatus 状态监控、注册赠 $0.20 与每日签到，支持支付宝 ¥1 起充及 0% USDT 自动秒发兑换码。"
   }
 ]
