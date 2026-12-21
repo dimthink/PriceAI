@@ -11,7 +11,10 @@
 
 <p align="center">
   <a href="https://priceai.cc">
-    <img src="https://img.shields.io/badge/Website-priceai.cc-45bf78?style=flat-square" alt="PriceAI Website" />
+    <img src="https://img.shields.io/badge/%E4%B8%BB%E7%AB%99-priceai.cc-45bf78?style=flat-square" alt="PriceAI 主站 priceai.cc" />
+  </a>
+  <a href="https://priceai.dev">
+    <img src="https://img.shields.io/badge/%E5%A4%87%E7%94%A8%E7%9B%B4%E8%BF%9E-priceai.dev-2f7a4b?style=flat-square" alt="PriceAI 备用域名 priceai.dev" />
   </a>
   <a href="https://ifdian.net/a/dimthink">
     <img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E6%94%AF%E6%8C%81%E7%BB%B4%E6%8A%A4-946ce6?style=flat-square" alt="爱发电支持 PriceAI" />
@@ -34,7 +37,8 @@
 </p>
 
 <p align="center">
-  <a href="https://priceai.cc">在线访问</a> ·
+  <a href="https://priceai.cc">主站 priceai.cc</a> ·
+  <a href="https://priceai.dev">备用直连 priceai.dev</a> ·
   <a href="#核心模块">核心模块</a> ·
   <a href="#适合谁">适合谁</a> ·
   <a href="#解决的痛点">痛点</a> ·
@@ -49,6 +53,11 @@
 </p>
 
 ---
+
+> [!TIP]
+> **访问入口说明（建议收藏备用域名）**
+> - **主域名**：[priceai.cc](https://priceai.cc)（需海外网络环境访问）
+> - **备用域名**：[priceai.dev](https://priceai.dev)（国内直连与海外网络均可访问）
 
 <p align="center">
   <img src="assets/priceai-home-2026-07-01-v2.png" alt="PriceAI AI card shop subscription comparison table screenshot" width="100%" />
@@ -145,7 +154,7 @@ PriceAI 不卖货、不收款、不替任何渠道担保。它更像一个购买
 - **提交与反馈**：支持用户提交新渠道、API 模型来源、中转站资料和问题反馈。
 - **后台管理**：用于来源审核、试采集、分类调整、报价隐藏、采集日志和站点资料维护。
 
-当前线上版本：<https://priceai.cc>
+当前线上版本：主域名 <https://priceai.cc>（需海外网络访问） · 备用域名 <https://priceai.dev>（国内直连与海外网络均可访问）
 
 ## 模型检测服务
 
@@ -182,9 +191,9 @@ PriceAI 也不会把商业合作伪装成客观排名。广告、赞助或 AFF �
 
 不会。PriceAI 只帮助你看到更多可核验信息。真正购买前仍需要回到原平台确认商品描述、最终价格、售后规则、退款条件和风险。
 
-### GitHub 仓库和 priceai.cc 是什么关系？
+### GitHub 仓库和 priceai.cc / priceai.dev 是什么关系？
 
-GitHub 仓库是 PriceAI 的源码开放和公开说明入口，`priceai.cc` 是官方线上比价工具。
+GitHub 仓库是 PriceAI 的源码开放和公开说明入口；`priceai.cc` 是官方主域名（需海外网络访问），`priceai.dev` 是官方备用域名（国内直连与海外网络均可访问），两者数据与功能一致。
 
 ## 快速开始
 
